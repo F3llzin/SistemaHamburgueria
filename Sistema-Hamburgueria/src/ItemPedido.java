@@ -6,6 +6,11 @@ public class ItemPedido {
     public ItemPedido(int quantidade, ItemCardapio item) {
         this.quantidade = quantidade;
         this.item = item;
+        this.precoUnitarioRegistrado = item != null ? item.calcularPrecoFinal() : 0.0;
+    }
+
+    public ItemPedido(ItemCardapio item, int quantidade) {
+        this(quantidade, item);
     }
 
     public ItemCardapio getItem() {
@@ -21,6 +26,9 @@ public class ItemPedido {
     }
 
     public double calcularSubtotal() {
-        return 0;
+        if (quantidade <= 0) {
+            return 0.0;
+        }
+        return precoUnitarioRegistrado * quantidade;
     }
 }

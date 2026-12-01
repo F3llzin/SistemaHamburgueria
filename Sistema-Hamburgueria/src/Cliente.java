@@ -6,9 +6,9 @@ public class Cliente {
 
     public Cliente(int id, String nome, String telefone, String endereco) {
         this.id = id;
-        this.nome = nome;
-        this.telefone = telefone;
-        this.endereco = endereco;
+        this.nome = (nome != null && !nome.trim().isEmpty()) ? nome.trim() : "Cliente";
+        this.telefone = (telefone != null && !telefone.trim().isEmpty()) ? telefone.trim() : "Não informado";
+        this.endereco = endereco != null ? endereco.trim() : "";
     }
 
     public int getId() {
@@ -19,16 +19,24 @@ public class Cliente {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
+    public boolean setNome(String nome) {
+        if (nome != null && !nome.trim().isEmpty()) {
+            this.nome = nome.trim();
+            return true;
+        }
+        return false;
     }
 
     public String getTelefone() {
         return telefone;
     }
 
-    public void setTelefone(String telefone) {
-        this.telefone = telefone;
+    public boolean setTelefone(String telefone) {
+        if (telefone != null && !telefone.trim().isEmpty()) {
+            this.telefone = telefone.trim();
+            return true;
+        }
+        return false;
     }
 
     public String getEndereco() {
@@ -36,6 +44,6 @@ public class Cliente {
     }
 
     public void setEndereco(String endereco) {
-        this.endereco = endereco;
+        this.endereco = endereco != null ? endereco.trim() : "";
     }
 }
